@@ -18,31 +18,28 @@ csl: apa.csl
 
 # Introduction
 
-Dengue fever is a mosquito-borne viral infection that poses a significant 
-global health concern, particularly in tropical and subtropical regions. 
-Transmitted primarily by Aedes aegypti mosquitoes, the disease affects millions
- annually and can lead to severe complications, including dengue hemorrhagic 
- fever and dengue shock syndrome. The increasing incidence of dengue fever 
- highlights the need for effective prevention and control strategies, 
- particularly through predictive modeling and environmental risk assessment.
-
-Research has shown that climate variables such as temperature, rainfall, and 
-humidity significantly influence dengue transmission. Advances in statistical 
-modeling and machine learning have enabled researchers to develop predictive 
-frameworks that aid in forecasting outbreaks and informing public health 
-interventions [@agonafir2022machine]. However, improving the accuracy and 
-interpretability of these models remains an ongoing challenge. This study 
-aims to address this gap by leveraging statistical and machine learning 
-methodologies to analyze risk factors associated with dengue outbreaks. Using 
-data from the DengAI competition, which provides climate and environmental data 
-for San Juan, Puerto Rico, and Iquitos, Peru, this research seeks to enhance 
-dengue fever forecasting and contribute to more effective public health 
+In March 2024, the Puerto Rico Department of Health declared a public health 
+emergency as dengue cases exceeded the epidemic threshold 
+[@fhallon2024cdcdengue]. Dengue fever, a mosquito-borne viral infection, poses 
+a major health risk, particularly in tropical and subtropical regions. The 
+disease, primarily transmitted by Aedes aegypti mosquitoes, can lead to severe 
+complications, highlighting the need for improved prevention and control 
 strategies.
 
-Cite at least two references. 
-Cite a reference in text: @agonafir2022machine did something.
-Cite a reference in parenthesis: some interesting work has been done
-[@agonafir2022understanding].
+Research by the CDC found that individuals aged 10-19 years old accounted for 
+the largest percentage of dengue cases, with higher incidence following the 
+rainy season [@fhallon2024cdcdengue]. A study by Michael A. Johansson found a 
+positive relationship between temperature, precipitation, and dengue 
+transmission in Puerto Rico, with regional variations influenced by local 
+climate [@johansson2008climate]. This emphasizes the role of local climate in 
+dengue transmission, suggesting that while global patterns exist, the impact of
+ climate factors varies across regions.
+
+Given the significant influence of climate variables such as temperature, 
+rainfall, and humidity, this study seeks to enhance dengue fever forecasting by
+ analyzing these factors using statistical methods. Using data from the DengAI 
+competition, this research aims to improve predictive models for dengue 
+outbreaks and contribute to more effective public health interventions.
 
 # Specific Aims
 
@@ -101,7 +98,6 @@ techniques to ensure data completeness. Exploratory data analysis will be
 performed to understand data distributions, identify anomalies, and determine 
 necessary transformations.
 
-
 # Methods and Research Design
 
 This study will employ traditional statistical approaches to predict the number
@@ -112,22 +108,16 @@ and identify relationships between key variables.
 
 For the modeling approach, regression techniques, such as multiple linear 
 regression, will be employed to predict weekly dengue case counts. Time-series 
-methods, such as autoregressive integrated moving average (ARIMA), will also be
- explored to capture any temporal patterns in the data. The model’s accuracy 
-will be evaluated using mean absolute error (MAE).
+methods, will also be explored to capture any temporal patterns in the data. 
+The model’s accuracy will be evaluated using mean absolute error (MAE).
 
 To assess the relative importance of different predictors, feature selection 
 methods such as permutation importance and stepwise regression will be applied.
  Additionally, sensitivity analysis will examine how changes in environmental 
 variables influence the model's predictions. Cross-validation and 
 bootstrapping techniques will be used to ensure that the model is robust and 
-generalizes well to unseen data.
-
-What design or methods will you use? Cite relevant references too if
-needed [@agonafir2022machine; @agonafir2022understanding].
-Show your thoughts on modeling, visualization, analysis,
-prediction, validation, or other methodological issues you need
-address in order to answer your scientific questions.
+generalizes well to unseen data. Some visualizations may be needed to map the 
+cases by week per region.
 
 # Discussion
 
@@ -156,3 +146,6 @@ could contribute to the development of more effective strategies for dengue
 prevention and control, ultimately reducing the burden of this disease.
 
 # References  
+- Ware-Gilmore F, Rodriguez DM, Ryff, MPH K, et al. Dengue Outbreak and Response — Puerto Rico, 2024. MMWR Morb Mortal Wkly Rep 2025;74:54–60. DOI: http://dx.doi.org/10.15585/mmwr.mm7405a1
+
+- Johansson MA, Dominici F, Glass GE (2009) Local and Global Effects of Climate on Dengue Transmission in Puerto Rico. PLoS Negl Trop Dis 3(2): e382. https://doi.org/10.1371/journal.pntd.0000382
