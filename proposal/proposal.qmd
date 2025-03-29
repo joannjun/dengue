@@ -1,5 +1,5 @@
 ---
-title: "Final Project"
+title: "Final Project: Dengue Fever"
 author: "Joann Jun"
 date: "2025-03-28"
 format:
@@ -18,9 +18,26 @@ csl: apa.csl
 
 # Introduction
 
-Background about your research; touch the three questions to be
-addressed in an introduction (why do we care; what have been done;
-what's new). 
+Dengue fever is a mosquito-borne viral infection that poses a significant 
+global health concern, particularly in tropical and subtropical regions. 
+Transmitted primarily by Aedes aegypti mosquitoes, the disease affects millions
+ annually and can lead to severe complications, including dengue hemorrhagic 
+ fever and dengue shock syndrome. The increasing incidence of dengue fever 
+ highlights the need for effective prevention and control strategies, 
+ particularly through predictive modeling and environmental risk assessment.
+
+Research has shown that climate variables such as temperature, rainfall, and 
+humidity significantly influence dengue transmission. Advances in statistical 
+modeling and machine learning have enabled researchers to develop predictive 
+frameworks that aid in forecasting outbreaks and informing public health 
+interventions [@agonafir2022machine]. However, improving the accuracy and 
+interpretability of these models remains an ongoing challenge. This study 
+aims to address this gap by leveraging statistical and machine learning 
+methodologies to analyze risk factors associated with dengue outbreaks. Using 
+data from the DengAI competition, which provides climate and environmental data 
+for San Juan, Puerto Rico, and Iquitos, Peru, this research seeks to enhance 
+dengue fever forecasting and contribute to more effective public health 
+strategies.
 
 Cite at least two references. 
 Cite a reference in text: @agonafir2022machine did something.
@@ -29,18 +46,82 @@ Cite a reference in parenthesis: some interesting work has been done
 
 # Specific Aims
 
-Formulate your research question; translate your research questions
-into statistical/data science questions.
+This research seeks to predict the weekly number of dengue fever cases in San 
+Juan, Puerto Rico, and Iquitos, Peru, using environmental and climate data. The
+ specific aims are to:
+
+1) Assess the relationship between environmental variables and dengue fever 
+  incidence: By analyzing variables like temperature, precipitation, humidity, 
+  and vegetation index, this study aims to identify key environmental 
+  predictors of dengue transmission.
+
+2) Develop and validate a statistical model for forecasting dengue cases: Using
+   regression-based approaches, this research will predict dengue case counts 
+   on a weekly basis for both cities. The model's performance will be evaluated
+   using mean absolute error (MAE) to determine its accuracy.
+
+These aims will contribute to enhancing our understanding of the factors 
+influencing dengue outbreaks and provide public health authorities with 
+actionable forecasts to guide interventions.
 
 # Data
 
-You should have identified the data needed for your project, instead
-of stating that you will try to find some data. Give a description
-about your data (source, coverage, key variables, structure, etc.) 
-and justify its suitability for your research questions.
+The dataset used in this study is derived from multiple sources, including the 
+U.S. Centers for Disease Control and Prevention, the Department of Defense's 
+Naval Medical Research Unit 6, and the Armed Forces Health Surveillance Center,
+ in collaboration with the Peruvian government and U.S. universities. 
+Additionally, environmental and climate data are provided by the National 
+Oceanic and Atmospheric Administration (NOAA), an agency of the U.S. 
+Department of Commerce. The data includes climate and environmental variables 
+collected from NOAA's GHCN, PERSIANN satellite precipitation measurements, and
+reanalysis climate data. The dataset covers two cities—San Juan, Puerto Rico, 
+and Iquitos, Peru spanning multiple years. Key features include:
+
+- City and Date Indicators: 
+  - City name
+  - Year
+  - Week of the year
+
+- Climate Data: 
+  - Maximum, minimum, and average temperatures
+  - Precipitation
+  - Humidity levels
+
+- Satellite Data: 
+  - Normalized Difference Vegetation Index (NDVI) for different geographic locations
+
+- Reanalysis Data: 
+  - Air temperature
+  - Dew point temperature
+  - Specific humidity
+  - Diurnal temperature range.
+
+The dataset includes missing values, which will be handled using imputation 
+techniques to ensure data completeness. Exploratory data analysis will be 
+performed to understand data distributions, identify anomalies, and determine 
+necessary transformations.
 
 
 # Methods and Research Design
+
+This study will employ traditional statistical approaches to predict the number
+ of dengue cases based on environmental and climate factors. The data will 
+first undergo preprocessing, including handling missing values, normalizing 
+variables, and encoding categorical data. EDA will be conducted to visualize 
+and identify relationships between key variables.
+
+For the modeling approach, regression techniques, such as multiple linear 
+regression, will be employed to predict weekly dengue case counts. Time-series 
+methods, such as autoregressive integrated moving average (ARIMA), will also be
+ explored to capture any temporal patterns in the data. The model’s accuracy 
+will be evaluated using mean absolute error (MAE).
+
+To assess the relative importance of different predictors, feature selection 
+methods such as permutation importance and stepwise regression will be applied.
+ Additionally, sensitivity analysis will examine how changes in environmental 
+variables influence the model's predictions. Cross-validation and 
+bootstrapping techniques will be used to ensure that the model is robust and 
+generalizes well to unseen data.
 
 What design or methods will you use? Cite relevant references too if
 needed [@agonafir2022machine; @agonafir2022understanding].
@@ -53,5 +134,25 @@ address in order to answer your scientific questions.
 What are the most challenge parts of the task? What are the
 limitations of your work? What is your fall-back plan if something
 unexpected happens?
+
+One of the major challenges of this research is ensuring data quality and 
+completeness, as missing values and inconsistencies in datasets can affect 
+model performance. Handling these missing values effectively is critical for 
+ensuring the quality of the predictions. Another challenge is identifying 
+the most important predictors from a large number of environmental variables, 
+which requires careful statistical analysis.
+
+Furthermore, the model could be limited by the dataset, which is specific to 
+San Juan and Iquitos. Future work could include expanding the model to include 
+other cities or regions to validate the findings. If data limitations or 
+computational constraints arise, alternative simpler models will be be 
+considered, or variables with stronger statistical significance may be 
+prioritized.
+
+In conclusion, this study aims to advance our understanding of the 
+environmental factors that drive dengue fever outbreaks, providing valuable 
+insights that can guide public health policies and interventions. The results 
+could contribute to the development of more effective strategies for dengue 
+prevention and control, ultimately reducing the burden of this disease.
 
 # References  
