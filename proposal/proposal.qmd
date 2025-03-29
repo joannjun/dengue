@@ -43,9 +43,11 @@ outbreaks and contribute to more effective public health interventions.
 
 # Specific Aims
 
-This research seeks to predict the weekly number of dengue fever cases in San 
-Juan, Puerto Rico, and Iquitos, Peru, using environmental and climate data. The
- specific aims are to:
+This research seeks to answer the question: What environmental factors 
+influence dengue transmission, and how can we predict future cases? The study 
+aims to predict the weekly number of dengue fever cases in San Juan, Puerto 
+Rico, and Iquitos, Peru, using environmental and climate data. The specific 
+aims are:
 
 1) Assess the relationship between environmental variables and dengue fever 
   incidence: By analyzing variables like temperature, precipitation, humidity, 
@@ -121,10 +123,6 @@ cases by week per region.
 
 # Discussion
 
-What are the most challenge parts of the task? What are the
-limitations of your work? What is your fall-back plan if something
-unexpected happens?
-
 One of the major challenges of this research is ensuring data quality and 
 completeness, as missing values and inconsistencies in datasets can affect 
 model performance. Handling these missing values effectively is critical for 
@@ -146,6 +144,3 @@ could contribute to the development of more effective strategies for dengue
 prevention and control, ultimately reducing the burden of this disease.
 
 # References  
-- Ware-Gilmore F, Rodriguez DM, Ryff, MPH K, et al. Dengue Outbreak and Response — Puerto Rico, 2024. MMWR Morb Mortal Wkly Rep 2025;74:54–60. DOI: http://dx.doi.org/10.15585/mmwr.mm7405a1
-
-- Johansson MA, Dominici F, Glass GE (2009) Local and Global Effects of Climate on Dengue Transmission in Puerto Rico. PLoS Negl Trop Dis 3(2): e382. https://doi.org/10.1371/journal.pntd.0000382
