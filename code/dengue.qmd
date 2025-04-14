@@ -4,3 +4,12 @@ author: "Joann Jun"
 format: html
 ---
 
+```{python}
+
+import pandas as pd
+
+dftrain = pd.read_csv("data/dengue_features_train.csv")
+dftest = pd.read_csv("data/dengue_features_test.csv")
+dflbs = pd.read_csv("data/dengue_lebels_train.csv")
+
+```
