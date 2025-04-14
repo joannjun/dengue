@@ -4,3 +4,26 @@ author: "Joann Jun"
 format: revealjs
 ---
 
+
+# Dengue Fever 
+
+## Introduction: What is Dengue Fever?
+
+Dengue fever is mosquito-borne viral infection found particularly in the 
+tropical and subtropical regions. The disease, primarily transmitted by 
+*Aedes aegypti* mosquitoes, can lead to severe complications, such as:
+- fever
+- drop in blood pressure
+- serious bleeding
+- death
+
+## Why is it important
+
+
+## About the data
+
+
+## Analysis
+
+
+## Conclusions
