@@ -7,8 +7,28 @@ format: pdf
 Data
 
 ```{r}
+if(!require(tidyverse)) install.packages("tidyverse")
+if(!require(ggplot2)) install.packages("ggplot2")
+if(!require(dplyr)) install.packages("dplyr")
+if(!require(caret)) install.packages("caret")
+if(!require(xgboost)) install.packages("xgboost")
+if(!require(randomForest)) install.packages("randomForest")
+if(!require(kableExtra)) install.packages("kableExtra")
 
+library(tidyverse)
+library(ggplot2)
+library(dplyr)
+library(caret)
+library(xgboost)
+library(randomForest)
+library(gridExtra)
 library(readr)
+library(ggcorrplot)
+library(knitr)
+library(kableExtra)
+```
+
+```{r}
 dftrain <- read_csv("data/dengue_features_train.csv")
 dftest <- read_csv("data/dengue_features_test.csv")
 dflbs <- read_csv("data/dengue_labels_train.csv")
@@ -21,6 +41,38 @@ colnames(dftest)
 colnames(dflbs)
 
 ```
+
+Yearly cases from 1990 to 2010
+```{r}
+
+yearly_cases <- dflbs %>%
+  group_by(year) %>%
+  summarise(total_cases = sum(total_cases, na.rm = TRUE))
+
+
+ggplot(yearly_cases, aes(x = as.factor(year), y = total_cases)) +
+  geom_bar(stat = "identity", fill = "blue", color = "black") +
+  labs(title = "Yearly Dengue Cases", x = "Year", y = "Total Cases") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 50, hjust = 1))
+
+```
+
+cases by city
+```{r}
+cases_cities <- dflbs %>%
+  group_by(city) %>%
+  summarise(total_cases = sum(total_cases, na.rm = TRUE))
+
+ggplot(cases_cities, aes(x = city, y = total_cases)) +
+  geom_bar(stat = "identity", fill = "lightblue", color = "black") +
+  labs(title = "Cases by City", x = "City", y = "Total Cases of Dengue" +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 0, hjust = 2)) +
+  theme(plot.title = element_text(hjust = 0.5))
+
+```
+
 
 merge
 
@@ -41,20 +93,17 @@ Cleaning
 
 ```{r}
 
-#df_var <- merged_df[,c('year','weekofyear','city','week_start_date','reanalysis','station')]
+all(merged_df$reanalysis_avg_temp_k == merged_df$reanalysis_air_temp_k)
+merged_df[merged_df$reanalysis_avg_temp_k != merged_df$reanalysis_air_temp_k, ]
 
-df_prec <- merged_df[,c('station_precip_mm', 'reanalysis_sat_precip_amt_mm', 'precipitation_amt_mm')]
-head(df_prec, n=10)
-# New_df <- okd_df[,c(‘thiscol’, ‘thatcol’]
-# df_selected_cols <- df_merged[,('weekofyear', 'city.x)
+colSums(is.na(merged_df))
 
-df_temp <- merged_df[,c('station_avg_temp_c','reanalysis_avg_temp_k','reanalysis_air_temp_k','station_diur_temp_rng_c')]
-head(df_temp, n=5)
-
-
+str(merged_df)
 
 ```
 
+
+Fit poisson - check which predictors best
 ```{r}
 
 
