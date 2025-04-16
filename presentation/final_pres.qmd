@@ -27,6 +27,51 @@ tropical and subtropical regions. The disease, primarily transmitted by
 
 ```
 
+## Initial look
+
+:::: {.columns}
+
+::: {.column width="40%"}
+
+Yearly cases from 1990 to 2010
+```{r}
+
+# | echo: FALSE
+yearly_cases <- dflbs %>%
+  group_by(year) %>%
+  summarise(total_cases = sum(total_cases, na.rm = TRUE))
+
+
+ggplot(yearly_cases, aes(x = as.factor(year), y = total_cases)) +
+  geom_bar(stat = "identity", fill = "blue", color = "black") +
+  labs(title = "Yearly Dengue Cases", x = "Year", y = "Total Cases") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 50, hjust = 1))
+
+```
+
+:::
+::: {.column width="60%"}
+
+Total Cases per City
+```{r}
+cases_cities <- dflbs %>%
+  group_by(city) %>%
+  summarise(total_cases = sum(total_cases, na.rm = TRUE))
+
+ggplot(cases_cities, aes(x = city, y = total_cases)) +
+  geom_bar(stat = "identity", fill = "lightblue", color = "black") +
+  labs(title = "Cases by City", x = "City", y = "Total Cases of Dengue" +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 0, hjust = 2)) +
+  theme(plot.title = element_text(hjust = 0.5))
+
+```
+
+:::
+
+::::
+
 ## Method
 
 
