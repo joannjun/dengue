@@ -22,8 +22,22 @@ tropical and subtropical regions. The disease, primarily transmitted by
 
 ## About the data
 
+```{r}
+
+
+```
+
+## Method
+
 
 ## Analysis
 
+
+
+## some sort of visualization
+
+
+## Shiny App?
+-- maybe do over time the number of cases & precipitation 
 
 ## Conclusions
