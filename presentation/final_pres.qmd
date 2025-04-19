@@ -12,6 +12,7 @@ format: revealjs
 Dengue fever is mosquito-borne viral infection found particularly in the 
 tropical and subtropical regions. The disease, primarily transmitted by 
 *Aedes aegypti* mosquitoes, can lead to severe complications, such as:
+
 - fever
 - drop in blood pressure
 - serious bleeding
@@ -22,8 +23,37 @@ tropical and subtropical regions. The disease, primarily transmitted by
 
 ## About the data
 
-```{r}
+The dengue_features_train.csv contains 24 features. In the data, 4 of those features are city, year, weekofyear, and weekstartdate. The other 20 are environmental features such as temperature(minimum, maximum, average), humidity and NVDI(NE,NW,SE,SW).
 
+The dengue_labels_train.csv contains the features city, year, week, total_cases
+```{r}
+if(!require(tidyverse)) install.packages("tidyverse")
+if(!require(ggplot2)) install.packages("ggplot2")
+if(!require(dplyr)) install.packages("dplyr")
+if(!require(caret)) install.packages("caret")
+if(!require(xgboost)) install.packages("xgboost")
+if(!require(randomForest)) install.packages("randomForest")
+if(!require(kableExtra)) install.packages("kableExtra")
+if(!require(ggcorrplot)) install.packages("ggcorrplot")
+
+library(tidyverse)
+library(ggplot2)
+library(dplyr)
+library(caret)
+library(xgboost)
+library(randomForest)
+library(gridExtra)
+library(readr)
+library(ggcorrplot)
+library(knitr)
+library(kableExtra)
+
+dftrain <- read_csv("../data/dengue_features_train.csv")
+dftest <- read_csv("../data/dengue_features_test.csv")
+dflbs <- read_csv("../data/dengue_labels_train.csv")
+
+print(head(dftrain, n=1))
+print(head(dflbs, n=1))
 
 ```
 
@@ -37,6 +67,8 @@ Yearly cases from 1990 to 2010
 ```{r}
 
 # | echo: FALSE
+library(dplyr)
+
 yearly_cases <- dflbs %>%
   group_by(year) %>%
   summarise(total_cases = sum(total_cases, na.rm = TRUE))
@@ -55,6 +87,9 @@ ggplot(yearly_cases, aes(x = as.factor(year), y = total_cases)) +
 
 Total Cases per City
 ```{r}
+
+# | echo: FALSE
+
 cases_cities <- dflbs %>%
   group_by(city) %>%
   summarise(total_cases = sum(total_cases, na.rm = TRUE))
@@ -64,7 +99,7 @@ ggplot(cases_cities, aes(x = city, y = total_cases)) +
   labs(title = "Cases by City", x = "City", y = "Total Cases of Dengue" +
   theme_minimal() +
   theme(axis.text.x = element_text(angle = 0, hjust = 2)) +
-  theme(plot.title = element_text(hjust = 0.5))
+  theme(plot.title = element_text(hjust = 0.5)))
 
 ```
 
@@ -72,17 +107,24 @@ ggplot(cases_cities, aes(x = city, y = total_cases)) +
 
 ::::
 
-## Method
+## Data Cleaning
+
+- Impute missing values with mean
+- Dropped redundant features such as `weekstartdate`.
 
 
 ## Analysis
 
+- Put correlation matrix here
 
 
-## some sort of visualization
+## KG boost
 
 
 ## Shiny App?
 -- maybe do over time the number of cases & precipitation 
+-- still trying to figure this out
 
 ## Conclusions
+
+- NDVI (Normalized Difference Vegetation Index) variables showed a strong
